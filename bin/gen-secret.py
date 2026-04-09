@@ -1,109 +1,96 @@
 #! /usr/bin/env python3
-# Secret generation
+# Secret generator
 # Copyright © Stephen Irons 2026
 
 import argparse
 import base64
 import math
-#import os
 import random
-#import sys
+import sys
 
-alphabets = {
+_alphabets = {
     'base32-crockford': '0123456789ABCDEFGHJKMNPQRSTVWXYZ', 
     'base32-rfc4648'  : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',
     'base24-microsoft': 'BCDFGHJKMPQRTVWXY2346789',
 }
 
-def gen_secret(group_spec, separator='-'):
+def gen_secret(pattern, alphabet_map):
     data = []
     total_bits = 0
-    for ngroups, group_size, alphabet in group_spec:
-        nint = len(alphabet)
-        partial_bits = math.log(nint, 2)
-        for _ in range(ngroups):
-            gr = ''.join([alphabet[random.randrange(0, nint)] for _ in range(group_size)])
-            data.append(gr)
-            total_bits += group_size * partial_bits
 
-    secret = separator.join(data)
-    return (secret, total_bits)
-    
-    
-def calculate_group_size(size, group_size_max=5):
-    if size < group_size_max:
-        return size
-    diffs = {}
-    
-    # if size < group_size_max:
-    #    return size
- 
-    for group_size in range(group_size_max, 0, -1):
-        if group_size > size:
-            continue
-            
-        ngroups, other = divmod(size, group_size)
-        print(size, group_size, ngroups, other)
-        if ngroups == 0:
-            ngroups = 1
-            other = 0
-            
-        if other == 0:
-            diff = 0
+    for p in pattern:
+        if p in alphabet_map:
+            alphabet = alphabet_map[p]
+            nint = len(alphabet)
+            partial_bits = math.log(nint, 2)
+            ch = alphabet[random.randrange(0, nint)]
+            total_bits += partial_bits
         else:
-            diff = group_size - other
+            ch = p
+        data.append(ch)
 
-        # print(size, group_size, ngroups, other, diff)
-
-        if diff not in diffs:
-            diffs[diff] = []
-        if ngroups <= group_size:
-            diffs[diff].append((ngroups, group_size, other))
-
-    for diff in sorted(diffs):
-        print(diff, diffs[diff])
+    secret = ''.join(data)
+    return (secret, total_bits)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Generate a Crockford base32 secret')
     parser.add_argument(
-        '-c',
-        '--chars',
-        type=int,
-        default=16,
-        help='Number of random characters to generate'
+        '-p',
+        '--pattern',
+        type=str,
+        default='xxxxx-xxxxx-xxxxx-xxxxx',
+        help='Pattern of the generated secret'
     )
     parser.add_argument(
         '-a',
-        '--alphabet',
-        default='base32-crockford',
-        help='Character alphabet'
+        '--alphabet-name',
+        default=None,
+        help='Character alphabet by name: one of {}'.format(', '.join(_alphabets.keys()))
     )
-    args = parser.parse_args()
+    parser.add_argument(
+        '-A', 
+        '--alphabet',
+        default=None,
+        help='Characters in the alphabet'
+    )
+    parser.add_argument(
+        '-v',
+        '--verbose',
+        default=0,
+        action='count',
+        help="Increase verbosity"
+    )
     
-    if args.chars <= 0:
-        parser.error('--chars must be a positive integer')
+    args = parser.parse_args()
+    pattern = args.pattern
+    
+    alphabet = None
+    if alphabet is None:
+        if args.alphabet:
+            alphabet = args.alphabet
+            alphabet_name = 'custom'
+            
+    if alphabet is None:
+        if args.alphabet_name:
+            alphabet_name = args.alphabet_name
+        else:
+            alphabet_name = 'base24-microsoft'
+        if alphabet_name in _alphabets:
+            alphabet = _alphabets[alphabet_name]
 
-    group_spec = [[4, 5, alphabets[args.alphabet]]]
-
-    secret, bits = gen_secret(group_spec)
+    if alphabet is None:
+        if alphabet_name:
+            print(f'Unknown alphabet {alphabet_name}')
+        else:
+            print(f'Neither -a/--alphabet-name nor -A/--alphabet given')
+            
+    alphabet_map = {
+        'x': alphabet 
+    }
+    
+    secret, bits = gen_secret(pattern, alphabet_map)
     print(secret)
-    print(bits)
-
-
-# Bits
-# Alphabet name
-# Alphabet chars
-# Group-spec
-#   * number of groups
-#   * group_size
-#   * alphabet-name or 
-        
-         
-#for i in range(1, 128):
-#    print(i)
-#    print('----')
-#    calculate_group_size(i)
-#    
-#    print()
+    if args.verbose >= 1:
+        print(bits, file=sys.stderr)
 
