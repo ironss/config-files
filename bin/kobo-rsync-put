@@ -1,18 +1,18 @@
 #! /bin/sh
 
-EBOOK_DIR=/home/stephen/Sync/kobo-ebooks
+EBOOK_DIR=/home/stephen/workspace-stephen/kobo-ebooks-ereader
 KOBO_DIR=/media/stephen/KOBOeReader
 
 RSYNC_OPTS="$RSYNC_OPTS --recursive"
 RSYNC_OPTS="$RSYNC_OPTS --update"
 RSYNC_OPTS="$RSYNC_OPTS --modify-window=2"
-
+RSYNC_OPTS="$RSYNC_OPTS --exclude='.kobo*"
 #RSYNC_OPTS="$RSYNC_OPTS --checksum"
 
 RSYNC_OPTS="$RSYNC_OPTS --verbose"
 #RSYNC_OPTS="$RSYNC_OPTS --dry-run"
 
-#echo $RSYNC_OPTS
+echo $RSYNC_OPTS
 
 rsync $RSYNC_OPTS $EBOOK_DIR/ $KOBO_DIR
 echo $?
