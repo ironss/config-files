@@ -34,6 +34,9 @@ exec --no-startup-id nm-applet
 # Blueman is a usable Bluetooth manager; start its tray applet
 exec --no-startup-id blueman-applet
 
+# Start local push-to-talk dictation in the system tray
+exec --no-startup-id /home/stephen/workspace-stephen/speech-to-text/target/release/parakeet-ptt
+
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status
 bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
@@ -43,12 +46,6 @@ bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOU
 
 # bindsym Print exec gnome-screenshot -i
 bindsym Print exec "export TS=$(date +%Y-%m-%dT%H.%M.%S%z); gnome-screenshot -f $HOME/Pictures/screenshot-$TS.png ; ln -fs $HOME/Pictures/screenshot-$TS.png $HOME/Pictures/screenshot.png"
-
-# Set right-alt as the compose key
-exec --no-startup-id setxkbmap -option compose:ralt
-
-# No longer use gnome-flashback
-# exec --no-startup-id /usr/bin/gnome-flashback
 
 # Swap mouse buttons: moved to `hostname`.conf
 # exec --no-startup-id xmodmap -e "pointer = 3 2 1"
