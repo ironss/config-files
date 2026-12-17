@@ -28,51 +28,6 @@ Host github.com-iotec github.com
   UserKnownHostsFile ~/.ssh/known_hosts_github
 
 
-Host gitea.irons.nz
-  Hostname gitea.irons.nz
-  User gitea
-  IdentityFile ~/.ssh/id_ed25519
-  ControlMaster no
-
-
-# Various servers behind home-routers, so invisible to the world
-# They establish a remote connection to a visible server 'constanza'.
-
-# Host constanza.ygg
-  # Empty
-
-# Host constanza constanza.irons.nz
-#   Hostname constanza.irons.nz
-#   Port 22
-
-
-Host tatyana tatyana.irons.nz
-  ForwardX11 yes
-
-#Host teresa teresa.iotec.space teresa.rssh
-#  Hostname constanza.irons.nz
-#  Port 22224
-
-Host gioconda gioconda.iotec.space gioconda.rssh
-  Hostname constanza.irons.nz
-  Port 22225
-
-Host rebecca rebecca.iotec.space rebecca.rssh
-  Hostname constanza.irons.nz
-  Port 22227
-
-Host rosina rosina.iotec.space rosina.rssh
-  Hostname constanza.irons.nz
-  Port 22228
-
-Host cathy-hp-probook cathy-hp-probook.irons.nz cathy-hp-probook.rssh
-  Hostname constanza.irons.nz
-  Port 22231
-
-Host hyperion hyperion.iotec.space hyperion.rssh
-  Hostname constanza.irons.nz
-  Port 22233
-
 Host *
   Include ~/.ssh/config.d/*.conf
 
@@ -82,16 +37,6 @@ Host bbgw-* bbgw-*.irons.nz
   ForwardX11 no
   SetEnv LANG=C.UTF-8
 
-
-# Ubuntu 22.04 disables RSA keys types by default, preferring ecdsa, etc
-# lucrezia is an old WD device that does not support these types
-# This stanza enables RSA algorithms for lucrezia only
-
-Host lucrezia lucrezia.irons.nz lucrezia.local 192.168.1.201
-  HostKeyAlgorithms +ssh-rsa
-  PubKeyAcceptedKeyTypes +ssh-rsa
-  IdentityFile %d/.ssh/id_rsa-lucrezia.local
-  UserKnownHostsFile=%d/.ssh/known_hosts_lucrezia
 
 # BBB and BBGW network-over-USB connections.
 # Don't verify the host-key because different devices have different host keys

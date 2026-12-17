@@ -1,4 +1,3 @@
 #! /bin/sh
 
-~/.local/share/applications/beeper/squashfs-root/AppRun
-
+~/.local/share/applications/beeper/squashfs-root/AppRun $@

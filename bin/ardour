@@ -1,0 +1,4 @@
+#! /usr/bin/sh
+
+/opt/Ardour-9.2.0/bin/ardour9 $@
+

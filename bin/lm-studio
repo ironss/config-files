@@ -1,0 +1,3 @@
+#! /bin/sh
+
+~/.local/share/applications/LM-Studio/squashfs-root/AppRun $@

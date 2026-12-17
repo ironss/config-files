@@ -31,10 +31,17 @@
 
 
 outdir=out
+
+rotate_deg=0
+#rotate_deg=1.5
+
+VIDEO_SIZES=""
+VIDEO_SIZES="$VIDEO_SIZES original"
+# VIDEO_SIZES="$VIDEO_SIZES 1920x1080"
+VIDEO_SIZES="$VIDEO_SIZES 640x360"
+
+
 mkdir -p $outdir
-
-rotate_deg=1.5
-
 while [ $# -ne 0 ]; do
     fn="$1"
     shift
@@ -47,28 +54,29 @@ while [ $# -ne 0 ]; do
             cp $fn $outdir/$fn
             ffmpeg -y -i "$fn" "$outdir/$fn.m4a"
             ;;
-            
+
         "M4A")
             cp $fn $outdir/$fn
             ;;
-            
+
         "MOV" | "MP4")
             bn="${fn%.*}"  # Remove extension
             image_size=$(exiftool -S -ImageSize "$fn" | cut -d' ' -f2)
             image_width=${image_size%%x*}
             image_height=${image_size##*x}
-            
-            for size in "640x360" "1920x1080" "original"; do
+
+            for size in $VIDEO_SIZES; do
                 if [ $size = "original" ] ; then
                     scale_param=""
-                    preset_param=""
+                    preset_param="-preset slower"
+                    filter_param=""
                     imagesize_param=original_\($image_size\)
-	                ofn="$outdir/$bn-$imagesize_param.mp4"
+	            ofn="$outdir/$bn-$imagesize_param.mp4"
                 else
                     width=${size%%x*}
                     height=${size##*x}
                     imagesize_param=$size
-                    
+
                     if [ $rotate_deg != 0 ]; then
                         rotate_rad=$(echo "$rotate_deg * 3.14159 / 180" | bc -l)
                         w_=$(echo "$image_width * c($rotate_rad) + $image_height * s($rotate_rad)" | bc -l)
@@ -78,14 +86,14 @@ while [ $# -ne 0 ]; do
                         crop_w=$(echo "$w_ - 2 * $crop_x" | bc -l)
                         crop_h=$(echo "$h_ - 2 * $crop_y" | bc -l)
                         echo $w_ $h_ $crop_x $crop_y $crop_w $crop_h
-                        #filter_param="rotate=$rotate_rad,crop=$crop_w:$crop_h:$crop_x:$crop_y,scale=$width:$height"
-                        filter_param="rotate=$rotate_rad,scale=$width:$height"
+                        #filter_param="-vf rotate=$rotate_rad,crop=$crop_w:$crop_h:$crop_x:$crop_y,scale=$width:$height"
+                        filter_param="-vf rotate=$rotate_rad,scale=$width:$height"
                         ofn="$outdir/$bn-$imagesize_param-rot_$rotate_deg.mp4"
                     else
-	                    filter_param="scale=$width:$height"
+	                filter_param="-vf scale=$width:$height"
                         ofn="$outdir/$bn-$imagesize_param.mp4"
                     fi
-                        
+
                     preset_param="-preset slower"
                 fi
 
@@ -94,14 +102,13 @@ while [ $# -ne 0 ]; do
                     audio_param="-c:a copy"
                 else
                     audio_param=""
-                fi 
-                
+                fi
+
                 echo $ofn
-                ffmpeg_cmd="ffmpeg -y -i \"$fn\" -vf $filter_param $preset_param $audio_param \"$ofn\""
+                ffmpeg_cmd="ffmpeg -y -i \"$fn\" $filter_param $preset_param $audio_param \"$ofn\""
                 echo $ffmpeg_cmd
                 eval $ffmpeg_cmd
             done
             ;;
     esac
 done
-
