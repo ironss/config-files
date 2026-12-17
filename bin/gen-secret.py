@@ -12,6 +12,12 @@ _alphabets = {
     'base32-crockford': '0123456789ABCDEFGHJKMNPQRSTVWXYZ', 
     'base32-rfc4648'  : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',
     'base24-microsoft': 'BCDFGHJKMPQRTVWXY2346789',
+    'base16-hex': '0123456789ABCDEF',
+    'base10-decimal': '0123456789',
+    'decimal': '0123456789',
+    'hex': '0123456789ABCDEF',
+    'base2-bin': '01',
+    'bin': '01',
 }
 
 def gen_secret(pattern, alphabet_map):
