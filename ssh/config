@@ -1,5 +1,5 @@
-# Github uses the ssh key to identify the github user. If you have multiple 
-# accounts on github, you need to have 
+# Github uses the ssh key to identify the github user. If you have multiple
+# accounts on github, you need to have
 # * a separate ssh key for each account
 # * a way to distinguish the different accounts on github
 
@@ -38,46 +38,24 @@ Host gitea.irons.nz
 # Various servers behind home-routers, so invisible to the world
 # They establish a remote connection to a visible server 'constanza'.
 
-Host constanza.ygg
+# Host constanza.ygg
   # Empty
 
-Host constanza constanza.irons.nz constanza.rssh
-  Hostname constanza.irons.nz
-  Port 22
+# Host constanza constanza.irons.nz
+#   Hostname constanza.irons.nz
+#   Port 22
 
 
-Host elektra elektra.irons.nz elektra.rssh
-  Hostname constanza.irons.nz
-  Port 22221
-
-Host elektra elektra.irons.nz elektra.rssh elektra.ygg
+Host tatyana tatyana.irons.nz
   ForwardX11 yes
 
-Host alisa alisa.irons.nz alisa.rssh
-  Hostname constanza.irons.nz
-  Port 22222
-
-Host alisa alisa.irons.nz alisa.rssh alisa.ygg
-  ForwardX11 yes
-
-Host tatyana tatyana.irons.nz tatyana.rssh
-  Hostname constanza.irons.nz
-  Port 22223
-
-Host tatyana tatyana.irons.nz tatyana.rssh tatyana.ygg
-  ForwardX11 yes
-
-Host teresa teresa.iotec.space teresa.rssh
-  Hostname constanza.irons.nz
-  Port 22224
+#Host teresa teresa.iotec.space teresa.rssh
+#  Hostname constanza.irons.nz
+#  Port 22224
 
 Host gioconda gioconda.iotec.space gioconda.rssh
   Hostname constanza.irons.nz
   Port 22225
-
-Host musetta musetta.irons.nz musetta.rssh
-  Hostname constanza.irons.nz
-  Port 22226
 
 Host rebecca rebecca.iotec.space rebecca.rssh
   Hostname constanza.irons.nz
@@ -87,28 +65,13 @@ Host rosina rosina.iotec.space rosina.rssh
   Hostname constanza.irons.nz
   Port 22228
 
-# Host cathy-laptop
-#   Hostname constanza.irons.nz
-#   Port 22229
-
-Host lucrezia lucrezia.irons.nz lucrezia.rssh
-  Hostname constanza.irons.nz
-  Port 22230
-
 Host cathy-hp-probook cathy-hp-probook.irons.nz cathy-hp-probook.rssh
   Hostname constanza.irons.nz
   Port 22231
- 
+
 Host hyperion hyperion.iotec.space hyperion.rssh
   Hostname constanza.irons.nz
   Port 22233
-
-Host francesca francesca.irons.nz francesca.rssh
-  Hostname constanza.irons.nz
-  Port 22243
-
-Host *
-  Include ~/.ssh/config.d/*.conf
 
 Host *
   Include ~/.ssh/config.d/*.conf
@@ -139,7 +102,7 @@ Host 192.168.6.* 192.168.7.* BeagleBone.local
   ForwardX11 no
   SetEnv LANG=C.UTF-8
 
-  
+
 # Teltonika TRB145
 Host 192.168.2.1
   StrictHostKeyChecking no
